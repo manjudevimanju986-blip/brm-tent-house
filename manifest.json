@@ -1,0 +1,17 @@
+{
+  "name": "BRM BHIMDA TENT HOUSE",
+  "short_name": "BRM Tent",
+  "description": "शाही टेंट हाउस, डेकोरेटर्स, लाइट, कूलर्स एवं रसोई कैटरिंग बिलिंग ऐप",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#991b1b",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
