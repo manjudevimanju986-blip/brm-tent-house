@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BRM BHIMDA TENT HOUSE</title>
+  <meta name="theme-color" content="#991b1b" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <style>
+    :root {
+      --red: #991b1b;
+      --red-dark: #7f1d1d;
+      --gold: #d97706;
+      --gold-light: #fef3c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --green: #16a34a;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
+      background: var(--bg); color: var(--text); padding-bottom: 90px;
+    }
+    .topbar {
+      background: var(--red-dark); color: #fef3c7; font-size: 12px; font-weight: 600;
+      text-align: center; padding: 6px 10px; letter-spacing: 0.3px;
+    }
+    header {
+      background: #fff; padding: 14px 16px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 56px; height: 56px; border-radius: 14px; flex-shrink: 0; box-shadow: 0 2px 8px rgba(153,27,27,0.2); }
+    .brand h1 { margin: 0; font-size: 20px; color: var(--red); line-height: 1.15; }
+    .brand p { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+    .contact-pill {
+      margin-top: 12px; display: inline-flex; align-items: center; gap: 8px;
+      background: #fffbeb; border: 1px solid #fcd34d; border-radius: 999px;
+      padding: 6px 14px; font-size: 14px; font-weight: 700; color: var(--text); text-decoration: none;
+    }
+    .contact-pill span { background: #d97706; color: #fff; padding: 2px 10px; border-radius: 999px; font-size: 12px; }
+
+    nav.tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      background: #fff; position: sticky; top: 0; z-index: 40;
+      border-bottom: 2px solid var(--border);
+    }
+    nav.tabs button {
+      border: none; background: transparent; padding: 12px 6px;
+      font-size: 12.5px; font-weight: 700; color: var(--muted);
+      border-bottom: 3px solid transparent; cursor: pointer; line-height: 1.25;
+    }
+    nav.tabs button.active { color: var(--red); border-bottom-color: var(--red); background: #fef2f2; }
+
+    main { max-width: 720px; margin: 0 auto; padding: 12px; }
+    .card {
+      background: var(--card); border: 1px solid #1e293b22; border-radius: 16px;
+      padding: 14px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+    }
+    .card.red-top { border-top: 4px solid var(--red); }
+    .card.gold-top { border-top: 4px solid var(--gold); }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .card-head h2 { margin: 0; font-size: 17px; }
+    .badge {
+      background: var(--gold-light); color: #92400e; padding: 4px 10px;
+      border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap;
+    }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border: 1.5px solid var(--border);
+      border-radius: 10px; font-size: 14px; font-family: inherit; background: #fff; color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--red); }
+    label { display: block; font-size: 12.5px; font-weight: 700; margin: 10px 0 4px; color: #334155; }
+
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding: 8px 0 4px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 1.5px solid var(--border); background: #fff; color: var(--text);
+      padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      white-space: nowrap; cursor: pointer;
+    }
+    .chip.active { background: var(--gold); border-color: var(--gold); color: #fff; }
+    .chip.red-active { background: var(--red); border-color: var(--red); color: #fff; }
+
+    .item-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-top: 8px;
+    }
+    .item-info h4 { margin: 0 0 4px; font-size: 14.5px; }
+    .item-meta { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .rate-pill { background: var(--gold-light); color: #92400e; font-weight: 700; padding: 2px 7px; border-radius: 6px; }
+    .btn-add {
+      width: 38px; height: 38px; border-radius: 10px; border: 1.5px solid var(--border);
+      background: #f8fafc; font-size: 22px; font-weight: 600; color: var(--red); cursor: pointer; flex-shrink: 0;
+    }
+    .btn-add:active { background: var(--red); color: #fff; }
+
+    .cart-item {
+      border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-top: 8px; background: #fff;
+    }
+    .cart-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+    .cart-controls { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px; align-items: end; }
+    .cart-controls small { display: block; font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+    .cart-controls input { padding: 7px 8px; font-size: 13.5px; text-align: center; font-weight: 700; }
+    .line-total { text-align: right; font-weight: 800; color: var(--red); font-size: 14.5px; padding-bottom: 8px; }
+
+    .summary-box {
+      background: #fef2f2; border: 1.5px solid #fecaca; border-radius: 12px; padding: 12px; margin-top: 12px;
+    }
+    .sum-row { display: flex; justify-content: space-between; font-size: 14px; padding: 3px 0; }
+    .sum-row.grand { font-size: 18px; font-weight: 900; color: var(--red); border-top: 1.5px dashed #fca5a5; margin-top: 6px; padding-top: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .btn {
+      width: 100%; border: none; border-radius: 12px; padding: 12px 14px;
+      font-size: 14.5px; font-weight: 700; cursor: pointer; display: inline-flex;
+      align-items: center; justify-content: center; gap: 8px; margin-top: 10px;
+    }
+    .btn-primary { background: var(--red); color: #fff; }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-wa { background: var(--green); color: #fff; }
+    .btn-light { background: #e2e8f0; color: #1e293b; }
+    .btn-sm { width: auto; padding: 6px 10px; font-size: 12.5px; margin-top: 0; border-radius: 8px; }
+    .icon-btn {
+      border: 1px solid var(--border); background: #fff; border-radius: 8px;
+      padding: 6px 9px; cursor: pointer; font-size: 14px;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 440px; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); }
+    th { background: #f1f5f9; color: #334155; font-size: 12px; }
+
+    .empty {
+      text-align: center; padding: 28px 14px; border: 2px dashed var(--border);
+      border-radius: 12px; color: var(--muted); font-size: 13.5px;
+    }
+    .hidden { display: none !important; }
+
+    .fab-voice {
+      position: fixed; right: 16px; bottom: 18px; width: 60px; height: 60px;
+      border-radius: 50%; border: none; background: var(--red); color: #fff;
+      font-size: 26px; box-shadow: 0 6px 18px rgba(153,27,27,0.45);
+      cursor: pointer; z-index: 60; display: flex; align-items: center; justify-content: center;
+    }
+    .fab-voice.listening { background: #dc2626; animation: pulse 1.1s infinite; }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(220,38,38,0.6); }
+      70% { box-shadow: 0 0 0 18px rgba(220,38,38,0); }
+      100% { box-shadow: 0 0 0 0 rgba(220,38,38,0); }
+    }
+    .toast {
+      position: fixed; left: 50%; bottom: 88px; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; z-index: 70; max-width: 90%; text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+    footer { text-align: center; font-size: 12px; color: var(--muted); padding: 14px; }
+
+    @media print {
+      .topbar, nav.tabs, .no-print, .fab-voice, footer { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .card { border: none; box-shadow: none; padding: 0; }
+      #printArea { display: block !important; }
+    }
+    #printArea { display: none; padding: 10px; font-size: 13px; }
+    #printArea h2 { margin: 0; text-align: center; color: #000; }
+    #printArea table { min-width: 100%; font-size: 12px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="topbar">॥ श्री गणेशाय नमः ॥ • जय बाबा रामदेव • सज्जा ही उत्सव की जीवंतता है</div>
+  <header>
+    <div class="brand">
+      <img src="icon.svg" alt="BRM Logo" />
+      <div>
+        <h1>BRM BHIMDA TENT HOUSE</h1>
+        <p>शाही टेंट हाउस, डेकोरेटर्स, लाइट, कूलर्स एवं रसोई कैटरिंग सामान संचालक</p>
+      </div>
+    </div>
+    <a class="contact-pill" href="tel:9928894730"><span>प्रो. संपर्क</span> 9928894730</a>
+  </header>
+
+  <nav class="tabs no-print">
+    <button class="active" data-tab="builder">नया बिल /<br/>सामान सूची</button>
+    <button data-tab="saved">सुरक्षित<br/>सूची (<span id="savedCount">0</span>)</button>
+    <button data-tab="stock">स्टॉक एवं<br/>केटेगरी</button>
+  </nav>
+
+  <main class="no-print">
+    <section id="tab-builder">
+      <div class="card">
+        <div class="card-head">
+          <h2>सामान गैलरी (Select Items)</h2>
+          <span class="badge"><span id="totalItemsBadge">0</span> सामान</span>
+        </div>
+        <input type="text" id="gallerySearch" placeholder="नाम या श्रेणी से खोजें (उदा. कुर्सी, टेबल)..." />
+        <div class="chips" id="galleryCats"></div>
+        <div id="galleryList"></div>
+      </div>
+
+      <div class="card red-top">
+        <div class="card-head"><h2>ग्राहक एवं कार्यक्रम विवरण</h2></div>
+        <label>ग्राहक का नाम:</label>
+        <input type="text" id="custName" placeholder="उदा. राजेश सिंह जी राठौड़..." />
+        <div class="grid-2">
+          <div>
+            <label>मोबाइल नंबर:</label>
+            <input type="tel" id="custPhone" placeholder="उदा. 9928894730" />
+          </div>
+          <div>
+            <label>कार्यक्रम की तारीख:</label>
+            <input type="date" id="eventDate" />
+          </div>
+        </div>
+        <label>कार्यक्रम स्थल:</label>
+        <input type="text" id="custVenue" placeholder="उदा. नया गाँव भीमड़ा, बाड़मेर" />
+        <div class="grid-2">
+          <div>
+            <label>बुकिंग स्टेटस:</label>
+            <select id="billStatus">
+              <option value="कोटेशन ड्राफ्ट">कोटेशन ड्राफ्ट</option>
+              <option value="बुक कन्फर्म">बुक कन्फर्म</option>
+              <option value="सामान गया">सामान गया</option>
+              <option value="वापसी / क्लियर">वापसी / क्लियर</option>
+            </select>
+          </div>
+          <div>
+            <label>विशेष नोट्स:</label>
+            <input type="text" id="custNotes" placeholder="उदा. रसोई टेंट अलग..." />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>चयनित सामान (<span id="cartCount">0</span>)</h2>
+          <button class="btn btn-light btn-sm" id="clearCartBtn">खाली करें</button>
+        </div>
+        <div id="cartList"></div>
+
+        <div class="grid-2" style="margin-top:8px;">
+          <div>
+            <label>छूट (Discount ₹):</label>
+            <input type="number" id="discountInput" value="0" min="0" />
+          </div>
+          <div>
+            <label>एडवांस जमा (₹):</label>
+            <input type="number" id="advanceInput" value="0" min="0" />
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <div class="sum-row"><span>उप-कुल (Subtotal):</span><b id="sumSub">₹0</b></div>
+          <div class="sum-row"><span>छूट (Discount):</span><b id="sumDisc">- ₹0</b></div>
+          <div class="sum-row"><span>एडवांस जमा:</span><b id="sumAdv">₹0</b></div>
+          <div class="sum-row grand"><span>कुल बकाया:</span><span id="sumDue">₹0</span></div>
+        </div>
+
+        <button class="btn btn-gold" id="saveBillBtn">💾 सूची सहेजें (Save Draft)</button>
+        <button class="btn btn-wa" id="waBtn">📲 WhatsApp पर बिल भेजें</button>
+        <div class="grid-2">
+          <button class="btn btn-light" id="csvBillBtn">⬇️ CSV डाउनलोड</button>
+          <button class="btn btn-primary" id="printBillBtn">🖨️ प्रिंट / PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-saved" class="hidden">
+      <div class="card">
+        <div class="card-head"><h2>सुरक्षित बुक सूचियाँ</h2></div>
+        <p style="font-size:13px;color:var(--muted);margin:0 0 10px;">यहाँ से आप पुराने बिल कभी भी एडिट, WhatsApp या प्रिंट कर सकते हैं।</p>
+        <button class="btn btn-light" id="exportAllCsvBtn">⬇️ सभी बिल Excel (CSV) डाउनलोड करें</button>
+      </div>
+      <div class="card">
+        <input type="text" id="savedSearch" placeholder="ग्राहक का नाम, नंबर या जगह खोजें..." />
+        <div id="savedList" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <section id="tab-stock" class="hidden">
+      <div class="card gold-top">
+        <div class="card-head"><h2>श्रेणियाँ प्रबंधित करें (Categories)</h2></div>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="newCatInput" placeholder="उदा. इलेक्ट्रॉनिक, VIP सोफा..." />
+          <button class="btn btn-gold btn-sm" id="addCatBtn" style="white-space:nowrap;">+ जोड़ें</button>
+        </div>
+        <div id="catManageList" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="card red-top">
+        <div class="card-head"><h2>नया टेंट सामान जोड़ें</h2></div>
+        <label>सामान का नाम:</label>
+        <input type="text" id="newItemName" placeholder="उदा. सिल्क पर्दा, सोफा VIP..." />
+        <div class="grid-2">
+          <div>
+            <label>केटेगरी:</label>
+            <select id="newItemCat"></select>
+          </div>
+          <div>
+            <label>डिफ़ॉल्ट रेट (₹):</label>
+            <input type="number" id="newItemRate" value="0" min="0" />
+          </div>
+        </div>
+        <label>इकाई (Unit):</label>
+        <div class="chips" id="unitChips"></div>
+        <input type="text" id="newItemUnit" value="नग" style="margin-top:6px;" />
+        <button class="btn btn-primary" id="addItemBtn">+ सामान जोड़ें</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>वर्तमान स्टॉक लिस्ट (<span id="stockCount">0</span>)</h2></div>
+        <input type="text" id="stockSearch" placeholder="सामान खोजें..." style="margin-bottom:8px;" />
+        <select id="stockCatFilter" style="margin-bottom:10px;"></select>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>सामान का नाम</th><th>केटेगरी</th><th>रेट</th><th>बदलें</th></tr></thead>
+            <tbody id="stockTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="printArea"></div>
+
+  <button class="fab-voice no-print" id="voiceBtn" title="वॉइस असिस्टेंट">🎤</button>
+  <div id="toast" class="toast hidden"></div>
+
+  <footer>© 2026 BRM BHIMDA TENT HOUSE - बाड़मेर (राजस्थान) • मोबाइल: +91 9928894730</footer>
+
+  <script>
+    const DEFAULT_CATS = [
+      'टेंट और सजावट', 'फर्नीचर', 'खाने-पीने का सामान',
+      'किचन सामान', 'इलेक्ट्रिक सामान', 'शादी/इवेंट सामान', 'अन्य सामान'
+    ];
+    const UNITS = ['नग','सेट','दिन','मीटर','लड़ी','जोड़ा','काम','किलो','लीटर'];
+    const DEFAULT_ITEMS = [
+      {id:1,name:'टेंट कपड़ा (Tent Fabric)',cat:'टेंट और सजावट',rate:10,unit:'मीटर'},
+      {id:2,name:'पंडाल (Pandal)',cat:'टेंट और सजावट',rate:5000,unit:'सेट'},
+      {id:3,name:'स्टेज (Stage)',cat:'टेंट और सजावट',rate:2500,unit:'सेट'},
+      {id:4,name:'बैकड्रॉप (Backdrop)',cat:'टेंट और सजावट',rate:1500,unit:'सेट'},
+      {id:5,name:'फूल सजावट (Flower Decoration)',cat:'टेंट और सजावट',rate:3000,unit:'काम'},
+      {id:6,name:'गेट सजावट (Gate Decoration)',cat:'टेंट और सजावट',rate:2000,unit:'सेट'},
+      {id:7,name:'कारपेट (Carpet)',cat:'टेंट और सजावट',rate:15,unit:'मीटर'},
+      {id:8,name:'कुर्सी प्लास्टिक (Chair)',cat:'फर्नीचर',rate:10,unit:'नग'},
+      {id:9,name:'टेबल (Table)',cat:'फर्नीचर',rate:40,unit:'नग'},
+      {id:10,name:'VIP सोफा (VIP Sofa)',cat:'फर्नीचर',rate:400,unit:'सेट'},
+      {id:11,name:'गद्दा / रजाई (Mattress)',cat:'फर्नीचर',rate:30,unit:'नग'},
+      {id:12,name:'थाली स्टील (Plate)',cat:'खाने-पीने का सामान',rate:3,unit:'नग'},
+      {id:13,name:'कटोरी (Bowl)',cat:'खाने-पीने का सामान',rate:2,unit:'नग'},
+      {id:14,name:'गिलास (Glass)',cat:'खाने-पीने का सामान',rate:2,unit:'नग'},
+      {id:15,name:'चमच (Spoon)',cat:'खाने-पीने का सामान',rate:1,unit:'नग'},
+      {id:16,name:'भगोना / पतीला बड़ा',cat:'किचन सामान',rate:100,unit:'नग'},
+      {id:17,name:'कढ़ाई बड़ी (Kadhai)',cat:'किचन सामान',rate:100,unit:'नग'},
+      {id:18,name:'हलवाई भट्टी (Gas Bhatti)',cat:'किचन सामान',rate:150,unit:'नग'},
+      {id:19,name:'कूलर बड़ा (Cooler)',cat:'इलेक्ट्रिक सामान',rate:350,unit:'नग'},
+      {id:20,name:'पंखा स्टैंड (Fan)',cat:'इलेक्ट्रिक सामान',rate:150,unit:'नग'},
+      {id:21,name:'हैलोजन / LED लाइट',cat:'इलेक्ट्रिक सामान',rate:100,unit:'नग'},
+      {id:22,name:'झालर लड़ी (Light Ladi)',cat:'इलेक्ट्रिक सामान',rate:25,unit:'लड़ी'},
+      {id:23,name:'जनरेटर (Generator)',cat:'इलेक्ट्रिक सामान',rate:2500,unit:'दिन'},
+      {id:24,name:'सेल्फी पॉइंट (Selfie Point Corner)',cat:'शादी/इवेंट सामान',rate:1200,unit:'नग'},
+      {id:25,name:'आतिशबाजी स्टैंड (Fireworks Stand)',cat:'शादी/इवेंट सामान',rate:500,unit:'नग'},
+      {id:26,name:'रस्सी (Ropes)',cat:'अन्य सामान',rate:50,unit:'किलो'},
+      {id:27,name:'बांस/लोहे के पाइप (Pipe)',cat:'अन्य सामान',rate:10,unit:'नग'},
+      {id:28,name:'पानी टंकी (Water Tank)',cat:'अन्य सामान',rate:500,unit:'नग'},
+      {id:29,name:'डस्टबिन (Dustbins)',cat:'अन्य सामान',rate:40,unit:'नग'},
+      {id:30,name:'सफाई सामान (Cleaning Tools Kit)',cat:'अन्य सामान',rate:150,unit:'सेट'}
+    ];
+
+    let state = {
+      cats: JSON.parse(localStorage.getItem('brm_cats')) || DEFAULT_CATS,
+      items: JSON.parse(localStorage.getItem('brm_items')) || DEFAULT_ITEMS,
+      saved: JSON.parse(localStorage.getItem('brm_saved')) || [],
+      cart: [],
+      galleryCat: 'सभी (All)',
+      editingBillId: null
+    };
+
+    const $ = id => document.getElementById(id);
+    const saveState = () => {
+      localStorage.setItem('brm_cats', JSON.stringify(state.cats));
+      localStorage.setItem('brm_items', JSON.stringify(state.items));
+      localStorage.setItem('brm_saved', JSON.stringify(state.saved));
+    };
+    const toast = (msg) => {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => t.classList.add('hidden'), 2600);
+    };
+
+    document.querySelectorAll('nav.tabs button').forEach(btn => {
+      btn.onclick = () => switchTab(btn.dataset.tab);
+    });
+    function switchTab(name) {
+      document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      ['builder','saved','stock'].forEach(t => $('tab-'+t).classList.toggle('hidden', t !== name));
+      if (name === 'saved') renderSaved();
+      if (name === 'stock') renderStock();
+    }
+
+    function renderGallery() {
+      $('totalItemsBadge').textContent = state.items.length;
+      const cats = ['सभी (All)', ...state.cats];
+      $('galleryCats').innerHTML = cats.map(c =>
+        `<button class="chip ${state.galleryCat===c?'active':''}" onclick="setGalleryCat('${c.replace(/'/g,"\\'")}')">${c}</button>`
+      ).join('');
+      const q = $('gallerySearch').value.trim().toLowerCase();
+      const filtered = state.items.filter(it =>
+        (state.galleryCat === 'सभी (All)' || it.cat === state.galleryCat) &&
+        (!q || it.name.toLowerCase().includes(q) || it.cat.toLowerCase().includes(q))
+      );
+      $('galleryList').innerHTML = filtered.length ? filtered.map(it => `
+        <div class="item-row">
+          <div class="item-info">
+            <h4>${it.name}</h4>
+            <div class="item-meta"><span>${it.cat}</span> <span class="rate-pill">₹${it.rate} / ${it.unit}</span></div>
+          </div>
+          <button class="btn-add" onclick="addToCart(${it.id})">+</button>
+        </div>
+      `).join('') : '<div class="empty">कोई सामान नहीं मिला।</div>';
+    }
+    window.setGalleryCat = c => { state.galleryCat = c; renderGallery(); };
+    $('gallerySearch').oninput = renderGallery;
+
+    window.addToCart = (id, qty = 1) => {
+      const it = state.items.find(x => x.id === id);
+      if (!it) return;
+      const ex = state.cart.find(x => x.id === id);
+      if (ex) ex.qty += qty;
+      else state.cart.push({ id: it.id, name: it.name, cat: it.cat, unit: it.unit, rate: Number(it.rate), qty });
+      renderCart();
+      toast(`✓ ${it.name} जोड़ा गया`);
+    };
+    window.updateCart = (idx, field, val) => {
+      state.cart[idx][field] = Math.max(0, Number(val) || 0);
+      renderCart();
+    };
+    window.removeCart = idx => { state.cart.splice(idx, 1); renderCart(); };
+    $('clearCartBtn').onclick = () => {
+      state.cart = []; state.editingBillId = null;
+      $('custName').value=''; $('custPhone').value=''; $('custVenue').value=''; $('custNotes').value='';
+      $('discountInput').value=0; $('advanceInput').value=0;
+      renderCart(); toast('बिल खाली किया गया');
+    };
+
+    function getTotals() {
+      const sub = state.cart.reduce((s, x) => s + (x.rate * x.qty), 0);
+      const disc = Number($('discountInput').value) || 0;
+      const adv = Number($('advanceInput').value) || 0;
+      const due = Math.max(0, sub - disc - adv);
+      return { sub, disc, adv, due };
+    }
+    function renderCart() {
+      $('cartCount').textContent = state.cart.length;
+      if (!state.cart.length) {
+        $('cartList').innerHTML = '<div class="empty">अभी तक कोई सामान नहीं जोड़ा गया। ऊपर की गैलरी से + दबाकर जोड़ें।</div>';
+      } else {
+        $('cartList').innerHTML = state.cart.map((c, i) => `
+          <div class="cart-item">
+            <div class="cart-top">
+              <span>${i+1}. ${c.name}</span>
+              <button class="icon-btn" onclick="removeCart(${i})">🗑️</button>
+            </div>
+            <div class="cart-controls">
+              <div><small>मात्रा (${c.unit})</small><input type="number" value="${c.qty}" min="1" onchange="updateCart(${i},'qty',this.value)" /></div>
+              <div><small>रेट (₹)</small><input type="number" value="${c.rate}" min="0" onchange="updateCart(${i},'rate',this.value)" /></div>
+              <div class="line-total">₹${(c.rate * c.qty).toLocaleString('en-IN')}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+      const t = getTotals();
+      $('sumSub').textContent = `₹${t.sub.toLocaleString('en-IN')}`;
+      $('sumDisc').textContent = `- ₹${t.disc.toLocaleString('en-IN')}`;
+      $('sumAdv').textContent = `₹${t.adv.toLocaleString('en-IN')}`;
+      $('sumDue').textContent = `₹${t.due.toLocaleString('en-IN')}`;
+    }
+    $('discountInput').oninput = renderCart;
+    $('advanceInput').oninput = renderCart;
+
+    $('saveBillBtn').onclick = () => {
+      if (!state.cart.length) return toast('पहले कम से कम एक सामान जोड़ें');
+      const t = getTotals();
+      const bill = {
+        id: state.editingBillId || Date.now(),
+        createdAt: new Date().toLocaleDateString('hi-IN'),
+        name: $('custName').value.trim() || 'ग्राहक',
+        phone: $('custPhone').value.trim(),
+        venue: $('custVenue').value.trim(),
+        date: $('eventDate').value,
+        status: $('billStatus').value,
+        notes: $('custNotes').value.trim(),
+        items: JSON.parse(JSON.stringify(state.cart)),
+        ...t
+      };
+      const idx = state.saved.findIndex(b => b.id === bill.id);
+      if (idx >= 0) state.saved[idx] = bill;
+      else state.saved.unshift(bill);
+      saveState();
+      $('savedCount').textContent = state.saved.length;
+      toast('✅ बिल सुरक्षित सेव हो गया!');
+    };
+
+    function buildWaText(b) {
+      let msg = `*BRM BHIMDA TENT HOUSE*\nप्रो. संपर्क: 9928894730\n━━━━━━━━━━━━━━\n`;
+      if (b.name) msg += `👤 ग्राहक: ${b.name}\n`;
+      if (b.phone) msg += `📞 मोबाइल: ${b.phone}\n`;
+      if (b.venue) msg += `📍 स्थल: ${b.venue}\n`;
+      if (b.date) msg += `📅 तारीख: ${b.date}\n`;
+      msg += `📌 स्टेटस: ${b.status}\n━━━━━━━━━━━━━━\n*सामान सूची:*\n`;
+      b.items.forEach((x, i) => {
+        msg += `${i+1}. ${x.name} — ${x.qty} ${x.unit} × ₹${x.rate} = *₹${x.qty*x.rate}*\n`;
+      });
+      msg += `━━━━━━━━━━━━━━\nउप-कुल: ₹${b.sub}\n`;
+      if (b.disc) msg += `छूट: -₹${b.disc}\n`;
+      if (b.adv) msg += `एडवांस जमा: ₹${b.adv}\n`;
+      msg += `*कुल बकाया: ₹${b.due}*\n`;
+      if (b.notes) msg += `नोट: ${b.notes}\n`;
+      msg += `\nधन्यवाद! जय बाबा रामदेव।`;
+      return msg;
+    }
+    $('waBtn').onclick = () => {
+      if (!state.cart.length) return toast('पहले सामान जोड़ें');
+      const t = getTotals();
+      const b = {
+        name: $('custName').value.trim(), phone: $('custPhone').value.replace(/\D/g,''),
+        venue: $('custVenue').value.trim(), date: $('eventDate').value,
+        status: $('billStatus').value, notes: $('custNotes').value.trim(),
+        items: state.cart, ...t
+      };
+      const text = encodeURIComponent(buildWaText(b));
+      const num = b.phone.length >= 10 ? (b.phone.length === 10 ? '91'+b.phone : b.phone) : '';
+      window.open(num ? `https://wa.me/${num}?text=${text}` : `https://wa.me/?text=${text}`, '_blank');
+    };
+
+    $('printBillBtn').onclick = () => {
+      if (!state.cart.length) return toast('पहले सामान जोड़ें');
+      const t = getTotals();
+      $('printArea').innerHTML = `
+        <h2>BRM BHIMDA TENT HOUSE</h2>
+        <p style="text-align:center;margin:4px 0;">बाड़मेर (राजस्थान) • मो. 9928894730</p>
+        <hr/>
+        <p><b>ग्राहक:</b> ${$('custName').value||'-'} | <b>मो.:</b> ${$('custPhone').value||'-'}<br/>
+        <b>स्थल:</b> ${$('custVenue').value||'-'} | <b>तारीख:</b> ${$('eventDate').value||'-'}</p>
+        <table>
+          <thead><tr><th>#</th><th>सामान</th><th>मात्रा</th><th>रेट</th><th>रुपए</th></tr></thead>
+          <tbody>${state.cart.map((c,i)=>`<tr><td>${i+1}</td><td>${c.name}</td><td>${c.qty} ${c.unit}</td><td>₹${c.rate}</td><td>₹${c.qty*c.rate}</td></tr>`).join('')}</tbody>
+        </table>
+        <hr/>
+        <p style="text-align:right;font-size:14px;">
+          उप-कुल: ₹${t.sub}<br/>छूट: -₹${t.disc}<br/>एडवांस: ₹${t.adv}<br/>
+          <b style="font-size:16px;">कुल बकाया: ₹${t.due}</b>
+        </p>
+        <p style="text-align:center;margin-top:16px;">धन्यवाद! पधारने के लिए हार्दिक आभार।</p>
+      `;
+      window.print();
+    };
+
+    function downloadCsv(rows, filename) {
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+      const blob = new Blob(['\uFEFF'+csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = filename; a.click();
+    }
+    $('csvBillBtn').onclick = () => {
+      if (!state.cart.length) return toast('पहले सामान जोड़ें');
+      const rows = [['सामान','केटेगरी','मात्रा','इकाई','रेट','रुपए'],
+        ...state.cart.map(c=>[c.name,c.cat,c.qty,c.unit,c.rate,c.qty*c.rate])];
+      downloadCsv(rows, `BRM_Bill_${$('custName').value||'List'}.csv`);
+    };
+    $('exportAllCsvBtn').onclick = () => {
+      if (!state.saved.length) return toast('कोई सेव बिल नहीं है');
+      const rows = [['ग्राहक','मोबाइल','स्थल','तारीख','स्टेटस','कुल','छूट','एडवांस','बकाया'],
+        ...state.saved.map(b=>[b.name,b.phone,b.venue,b.date,b.status,b.sub,b.disc,b.adv,b.due])];
+      downloadCsv(rows, 'BRM_All_Bills.csv');
+    };
+
+    function renderSaved() {
+      $('savedCount').textContent = state.saved.length;
+      const q = $('savedSearch').value.trim().toLowerCase();
+      const list = state.saved.filter(b => !q || `${b.name} ${b.phone} ${b.venue}`.toLowerCase().includes(q));
+      $('savedList').innerHTML = list.length ? list.map(b => `
+        <div class="item-row" style="flex-direction:column;align-items:stretch;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <b>${b.name}</b>
+            <span class="badge">₹${b.due} बकाया</span>
+          </div>
+          <div class="item-meta"><span>📞 ${b.phone||'-'}</span><span>📍 ${b.venue||'-'}</span><span>📅 ${b.date||b.createdAt}</span><span>(${b.status})</span></div>
+          <div style="display:flex;gap:6px;margin-top:8px;">
+            <button class="btn btn-light btn-sm" onclick="editSaved(${b.id})">✏️ एडिट</button>
+            <button class="btn btn-wa btn-sm" onclick="waSaved(${b.id})">📲 WhatsApp</button>
+            <button class="btn btn-light btn-sm" onclick="delSaved(${b.id})">🗑️</button>
+          </div>
+        </div>
+      `).join('') : '<div class="empty">कोई सुरक्षित सूची नहीं मिली।</div>';
+    }
+    $('savedSearch').oninput = renderSaved;
+    window.editSaved = id => {
+      const b = state.saved.find(x => x.id === id);
+      if (!b) return;
+      state.editingBillId = b.id;
+      $('custName').value = b.name; $('custPhone').value = b.phone; $('custVenue').value = b.venue;
+      $('eventDate').value = b.date; $('billStatus').value = b.status; $('custNotes').value = b.notes;
+      $('discountInput').value = b.disc; $('advanceInput').value = b.adv;
+      state.cart = JSON.parse(JSON.stringify(b.items));
+      renderCart(); switchTab('builder'); toast('बिल लोड हो गया');
+    };
+    window.waSaved = id => {
+      const b = state.saved.find(x => x.id === id);
+      if (!b) return;
+      const text = encodeURIComponent(buildWaText(b));
+      const p = (b.phone||'').replace(/\D/g,'');
+      const num = p.length >= 10 ? (p.length===10?'91'+p:p) : '';
+      window.open(num ? `https://wa.me/${num}?text=${text}` : `https://wa.me/?text=${text}`, '_blank');
+    };
+    window.delSaved = id => {
+      state.saved = state.saved.filter(x => x.id !== id);
+      saveState(); renderSaved(); toast('बिल हटाया गया');
+    };
+
+    function renderUnitChips() {
+      $('unitChips').innerHTML = UNITS.map(u =>
+        `<button class="chip ${$('newItemUnit').value===u?'red-active':''}" onclick="$('newItemUnit').value='${u}';renderUnitChips();">${u}</button>`
+      ).join('');
+    }
+    function renderStock() {
+      $('stockCount').textContent = state.items.length;
+      $('catManageList').innerHTML = state.cats.map((c,i) => {
+        const cnt = state.items.filter(x => x.cat === c).length;
+        return `<div class="item-row"><div><b>${c}</b><div class="item-meta"><span class="rate-pill">${cnt} कुल सामान</span></div></div>
+          <button class="icon-btn" onclick="delCat(${i})">🗑️</button></div>`;
+      }).join('');
+      $('newItemCat').innerHTML = state.cats.map(c => `<option value="${c}">${c}</option>`).join('');
+      $('stockCatFilter').innerHTML = `<option value="all">सभी श्रेणियां</option>` + state.cats.map(c => `<option value="${c}">${c}</option>`).join('');
+      renderUnitChips();
+      renderStockTable();
+    }
+    function renderStockTable() {
+      const q = $('stockSearch').value.trim().toLowerCase();
+      const cat = $('stockCatFilter').value;
+      const list = state.items.filter(it => (cat==='all'||it.cat===cat) && (!q||it.name.toLowerCase().includes(q)));
+      $('stockTableBody').innerHTML = list.map(it => `
+        <tr>
+          <td><b>${it.name}</b></td>
+          <td>${it.cat}</td>
+          <td><input type="number" value="${it.rate}" style="width:74px;padding:5px;" onchange="changeItemRate(${it.id},this.value)" /> / ${it.unit}</td>
+          <td><button class="icon-btn" onclick="delItem(${it.id})">🗑️</button></td>
+        </tr>
+      `).join('');
+    }
+    $('stockSearch').oninput = renderStockTable;
+    $('stockCatFilter').onchange = renderStockTable;
+    $('addCatBtn').onclick = () => {
+      const name = $('newCatInput').value.trim();
+      if (!name || state.cats.includes(name)) return;
+      state.cats.push(name); $('newCatInput').value = ''; saveState(); renderStock(); renderGallery(); toast('नई केटेगरी जुड़ गई');
+    };
+    window.delCat = i => { state.cats.splice(i,1); saveState(); renderStock(); renderGallery(); };
+    $('addItemBtn').onclick = () => {
+      const name = $('newItemName').value.trim();
+      if (!name) return toast('सामान का नाम लिखें');
+      state.items.unshift({
+        id: Date.now(), name, cat: $('newItemCat').value,
+        rate: Number($('newItemRate').value) || 0, unit: $('newItemUnit').value.trim() || 'नग'
+      });
+      $('newItemName').value=''; $('newItemRate').value=0;
+      saveState(); renderStock(); renderGallery(); toast('✅ नया सामान जुड़ गया');
+    };
+    window.changeItemRate = (id, val) => {
+      const it = state.items.find(x => x.id === id);
+      if (it) { it.rate = Math.max(0, Number(val) || 0); saveState(); renderGallery(); toast('रेट अपडेट हो गई'); }
+    };
+    window.delItem = id => { state.items = state.items.filter(x => x.id !== id); saveState(); renderStock(); renderGallery(); toast('सामान हटाया गया'); };
+
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let rec = null;
+    if (SR) {
+      rec = new SR();
+      rec.lang = 'hi-IN';
+      rec.interimResults = false;
+      rec.onstart = () => { $('voiceBtn').classList.add('listening'); toast('🎤 सुन रहा हूँ... बोलिए'); };
+      rec.onend = () => $('voiceBtn').classList.remove('listening');
+      rec.onresult = (e) => {
+        const text = e.results[0][0].transcript.trim();
+        handleVoice(text);
+      };
+      rec.onerror = () => toast('आवाज़ साफ नहीं आई, फिर से बोलें');
+    }
+    $('voiceBtn').onclick = () => {
+      if (!rec) return toast('इस ब्राउज़र में वॉइस सपोर्ट नहीं है (Chrome इस्तेमाल करें)');
+      rec.start();
+    };
+    function handleVoice(cmd) {
+      const low = cmd.toLowerCase();
+      toast(`आपने कहा: "${cmd}"`);
+      if (low.includes('व्हाट्सएप') || low.includes('whatsapp') || low.includes('भेज')) return $('waBtn').click();
+      if (low.includes('सेव') || low.includes('save') || low.includes('सहेज')) return $('saveBillBtn').click();
+      if (low.includes('प्रिंट') || low.includes('print') || low.includes('pdf')) return $('printBillBtn').click();
+      if (low.includes('स्टॉक')) return switchTab('stock');
+      if (low.includes('सुरक्षित') || low.includes('पुराने')) return switchTab('saved');
+      if (low.includes('नया बिल') || low.includes('गैलरी')) return switchTab('builder');
+      const numMatch = cmd.match(/\d+/);
+      const qty = numMatch ? Number(numMatch[0]) : 1;
+      const found = state.items.find(it => low.includes(it.name.split(' ')[0].toLowerCase()));
+      if (found) { addToCart(found.id, qty); switchTab('builder'); }
+      else toast(`"${cmd}" से जुड़ा सामान नहीं मिला`);
+    }
+
+    $('savedCount').textContent = state.saved.length;
+    renderGallery();
+    renderCart();
+  </script>
+</body>
+</html>
