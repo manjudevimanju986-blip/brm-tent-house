@@ -21,6 +21,8 @@ jobs:
         run: |
           mkdir -p app/src/main/java/com/brm/tenthouse
           mkdir -p app/src/main/res/values
+          mkdir -p app/src/main/res/mipmap-xxhdpi
+          cp ic_launcher.png app/src/main/res/mipmap-xxhdpi/ic_launcher.png
           cat << 'EOF' > settings.gradle
           rootProject.name = "BRMTentHouse"
           include ':app'
@@ -68,6 +70,7 @@ jobs:
               <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
               <application
                   android:label="BRM Tent House"
+                  android:icon="@mipmap/ic_launcher"
                   android:usesCleartextTraffic="true"
                   android:theme="@android:style/Theme.NoTitleBar">
                   <activity
