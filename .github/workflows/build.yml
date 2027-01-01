@@ -35,13 +35,15 @@ jobs:
           npx cap init "BRM भीमडा" "com.brm.bhimda" --web-dir=www
           npx cap add android
 
-      - name: Apply Custom Launcher Icon if Exists
+            - name: Apply Custom Launcher Icon if Exists
         run: |
           if [ -f "ic_launcher.png" ]; then
-            for dir in android/app/src/main/res/mipmap-*; do
-              cp ic_launcher.png "$dir/ic_launcher.png"
-              cp ic_launcher.png "$dir/ic_launcher_round.png"
-              cp ic_launcher.png "$dir/ic_launcher_foreground.png"
+            for dir in android/app/src/main/res/mipmap-mdpi android/app/src/main/res/mipmap-hdpi android/app/src/main/res/mipmap-xhdpi android/app/src/main/res/mipmap-xxhdpi android/app/src/main/res/mipmap-xxxhdpi; do
+              if [ -d "$dir" ]; then
+                cp ic_launcher.png "$dir/ic_launcher.png"
+                cp ic_launcher.png "$dir/ic_launcher_round.png"
+                cp ic_launcher.png "$dir/ic_launcher_foreground.png"
+              fi
             done
           fi
 
